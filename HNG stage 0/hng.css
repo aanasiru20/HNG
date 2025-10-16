@@ -1,0 +1,131 @@
+body {
+  font-family: arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+}
+
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  max-width: 420px;
+  width: 90%;
+  box-sizing: border-box; /* ensure padding doesn't break width */
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+}
+
+/* Text-wrapping helpers */
+.break-word {
+  word-wrap: break-word; /* legacy */
+  overflow-wrap: anywhere; /* allow breaks in long words/URLs */
+}
+
+/* Single-line truncation */
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Multi-line truncation (progressive enhancement) */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* When expanded, show full content */
+.expanded {
+  white-space: normal;
+  overflow: visible;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+/* Visually styled expand/collapse button */
+.expand-toggle {
+  display: inline-block;
+  margin-top: 0.5rem;
+  background: none;
+  border: none;
+  color: #0366d6;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 400px) {
+  .card { padding: 1rem; }
+  .avatar { width: 80px; height: 80px; }
+}
+
+/* Apply truncation/wrapping to elements that exist in HTML (no HTML changes required) */
+
+/* Truncate long names on a single line and allow breaking long words safely */
+h2[data-test-id="test-user-name"] {
+  max-width: 100%;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word; /* allow long words to break when necessary */
+}
+
+/* Bio: clamp to 3 lines by default, but safely wrap long words/URLs */
+p[data-test-id="test-user-bio"] {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  margin: 0.5rem 0;
+}
+
+/* Expand bio on hover (pointer users), when aria-expanded="true", or when focused via script
+   Note: <p> isn't focusable by default; scripts can set tabindex or aria-expanded to toggle expansion. */
+p[data-test-id="test-user-bio"]:hover,
+p[data-test-id="test-user-bio"][aria-expanded="true"] {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  overflow: visible;
+  white-space: normal;
+}
+
+/* If a parent container gets an .expanded class (some scripts add it), reveal the bio fully */
+.card.expanded p[data-test-id="test-user-bio"] {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  overflow: visible;
+}
+
+/* Ensure long links inside lists don't break layout */
+ul li a {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Small accessibility focus indicator when elements become focusable */
+[data-test-id="test-user-bio"]:focus {
+  outline: 3px solid rgba(3,102,214,0.25);
+  outline-offset: 2px;
+}
