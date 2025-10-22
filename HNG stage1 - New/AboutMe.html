@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me</title>
+  <meta name="description" content="About me and reflections on my journey." />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #121318;
+      --text: #e6eef8;
+      --muted: #a8b3c7;
+      --primary: #3b82f6;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #0b0c10 0%, #0f1117 100%);
+      line-height: 1.7;
+    }
+    a { color: var(--primary); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 1rem; }
+    .skip-link {
+      position: absolute; left: -9999px; top: auto;
+    }
+    .skip-link:focus {
+      left: 1rem; top: 1rem; background: #fff; color: #000; padding: .5rem .75rem; border-radius: .375rem; z-index: 1000;
+    }
+    header {
+      border-bottom: 1px solid #1f2430;
+      background: rgba(18,19,24,0.6);
+      backdrop-filter: blur(6px);
+    }
+    nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; align-items: center; }
+    nav a { text-decoration: none; color: var(--text); padding: .5rem .75rem; border-radius: .375rem; }
+    nav a[aria-current="page"] { background: #1b2333; }
+    h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin: 1rem 0; }
+    h2 { font-size: clamp(1.2rem, 2vw, 1.4rem); margin: 1.25rem 0 .5rem; }
+    section { margin-block: 1rem; background: var(--surface); border: 1px solid #1f2430; border-radius: .75rem; padding: 1rem; }
+    .grid { display: grid; gap: 1rem; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-block; padding: .25rem .5rem; border: 1px solid #23324a; border-radius: 999px; margin: .125rem; background: #0f1420;
+      font-size: .9rem;
+    }
+    @media (min-width: 640px) {
+      .cols { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <nav aria-label="Primary" data-testid="nav">
+        <ul>
+          <li><a href="./about.html" aria-current="page" data-testid="nav-about">About Me</a></li>
+          <li><a href="./contactMe.html" data-testid="nav-contact">Contact Me</a></li>
+        </ul>
+      </nav>
+      <h1 data-testid="page-title">About Me</h1>
+      <p class="muted" data-testid="page-subtitle">Reflections on my journey, values, and goals.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" role="main" data-testid="test-about-page">
+    <section aria-labelledby="intro-heading" data-testid="section-intro">
+      <h2 id="intro-heading">Hello</h2>
+      <p data-testid="test-about-bio">
+        I’m a web developer focused on building accessible, responsive, and user-centered experiences.
+        I enjoy turning ideas into reliable interfaces, keeping semantics, performance, and DX in mind.
+      </p>
+    </section>
+
+    <section class="grid cols" aria-labelledby="reflections-heading" data-testid="test-about-confidence">
+      <div>
+        <h2 id="reflections-heading">Reflections</h2>
+        <p data-testid="reflections-1">
+          I’ve learned that clarity beats cleverness. Semantic HTML and small, predictable components scale better
+          than magic. Accessibility isn’t a feature—it’s a foundation.
+        </p>
+        <p data-testid="reflections-2">
+          Tight feedback loops matter: tests, linting, and simple tooling catch issues early and keep me focused on
+          solving user problems rather than debugging surprises.
+        </p>
+      </div>
+      <div>
+        <h2 id="values-heading">Goals</h2>
+        <ul aria-labelledby="values-heading" data-testid="test-about-goals">
+          <li>Emphasize and teamwork spirit</li>
+          <li>Build my Newtork</li>
+          <li>Consistency</li>
+          <li>Measure, iterate, and improve codes </li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="stack-heading" data-testid=" test-about-extra">
+      <h2 id="stack-heading">Toolkit</h2>
+      <p class="muted">Technologies I commonly work with:</p>
+      <p>
+        <span class="badge" data-testid="badge-html">HTML</span>
+        <span class="badge" data-testid="badge-css">CSS</span>
+        <span class="badge" data-testid="badge-js">JavaScript</span>
+        <span class="badge" data-testid="badge-a11y">Accessibility</span>
+        <span class="badge" data-testid="badge-testing">Testing</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="now-heading" data-testid="section-now">
+      <h2 id="now-heading">What I’m focused on now</h2>
+      <ul data-testid="now-list">
+        <li>Sharpening accessibility testing workflows</li>
+        <li>Improving performance budgets and metrics</li>
+        <li>Building small utilities that reduce friction</li>
+      </ul>
+    </section>
+    <section aria-labelledby="future-heading" data-testid="test-about-future-note">
+      <h2 id="future-heading">Message for future me</h2>
+      <ul data-testid="now-list">
+        <li>Reaching where you are today it wasn't easy</li>
+        <li>But all in all it was by the grace of Allah</li>
+        <li>So never lose your Hmad</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap" role="contentinfo" data-testid="footer">
+    <p>&copy; <span id="year"></span>. Thanks for reading.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
